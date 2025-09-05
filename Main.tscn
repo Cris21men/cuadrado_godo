@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://mul20yi6mfps"]
+
+[ext_resource type="Script" path="res://main.gd" id="1_s3ff2"]
+[ext_resource type="PackedScene" uid="uid://wv2bmeghm0mx" path="res://player.tscn" id="2_igbbl"]
+[ext_resource type="PackedScene" uid="uid://c0r02s458dm6a" path="res://enemy.tscn" id="2_vhue5"]
+[ext_resource type="PackedScene" uid="uid://defsdlcn2jogb" path="res://player_explosion.tscn" id="3_hdans"]
+[ext_resource type="AudioStream" uid="uid://6s0tu65u5fek" path="res://Juhani Junkala [Retro Game Music Pack] Level 1.wav" id="5_cxp87"]
+[ext_resource type="AudioStream" uid="uid://cblb0dmbpc1bq" path="res://sound-design-elements-impact-sfx-ps-101-394604.mp3" id="6_ts1vq"]
+
+[node name="Main" type="Area2D"]
+script = ExtResource("1_s3ff2")
+triangle_scene = ExtResource("2_vhue5")
+explosion_scene = ExtResource("3_hdans")
+
+[node name="player" parent="." instance=ExtResource("2_igbbl")]
+
+[node name="SpawnTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_cxp87")
+volume_db = -10.0
+autoplay = true
+
+[node name="ExplosionSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_ts1vq")

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0r02s458dm6a"]
+
+[ext_resource type="Script" path="res://enemy.gd" id="1_1bmyj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x0d1f"]
+size = Vector2(59.7103, 86.6704)
+
+[node name="enemy" type="Area2D"]
+scale = Vector2(1.23288, 0.965153)
+script = ExtResource("1_1bmyj")
+
+[node name="Visual" type="Node2D" parent="."]
+rotation = -3.14159
+scale = Vector2(1.96579, -1.58453)
+
+[node name="Polygon2D" type="Polygon2D" parent="Visual"]
+polygon = PackedVector2Array(0, -20, -15, 20, 15, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.795964, 0.630148)
+shape = SubResource("RectangleShape2D_x0d1f")
